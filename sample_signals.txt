@@ -1,0 +1,153 @@
+SAMPLE SIGNALS (First 50)
+================================================================================
+
+1. Date: 2022-12-22, Time: 13:52, Number: 360
+   Text: 220 to 360 ✅🔥
+
+2. Date: 2022-12-22, Time: 14:16, Number: 460
+   Text: 220 to 460 ✅🔥
+
+3. Date: 2022-12-23, Time: 14:12, Number: 480
+   Text: NEAR FINAL TARGET 🔥370 to 480 ✅🚀
+
+4. Date: 2022-12-29, Time: 09:46, Number: 410
+   Text: 410 ✅
+
+5. Date: 2022-12-29, Time: 09:46, Number: 420
+   Text: 420 ✅
+
+6. Date: 2022-12-29, Time: 09:46, Number: 425
+   Text: 425 ✅
+
+7. Date: 2022-12-29, Time: 20:53, Number: 660
+   Text: 100 to 660 ✅
+
+8. Date: 2022-12-30, Time: 11:53, Number: 440
+   Text: 360 TO 440 ✅
+
+9. Date: 2022-12-30, Time: 11:54, Number: 500
+   Text: 400 TO 500 ✅
+
+10. Date: 2023-01-04, Time: 15:07, Number: 395
+   Text: 200 TO 395 ✅
+
+11. Date: 2023-01-10, Time: 10:09, Number: 416
+   Text: 399 TO 416 ✅
+
+12. Date: 2023-01-10, Time: 12:50, Number: 560
+   Text: 440 TO 560 ✅
+
+13. Date: 2023-01-12, Time: 13:00, Number: 540
+   Text: 360 TO 540 ✅
+
+14. Date: 2023-01-13, Time: 13:10, Number: 235
+   Text: 145 TO 235 ✅
+
+15. Date: 2023-01-13, Time: 13:24, Number: 540
+   Text: 395 TO 540 ✅
+
+16. Date: 2023-01-13, Time: 15:13, Number: 275
+   Text: 145 TO 275 ✅
+
+17. Date: 2023-01-13, Time: 15:18, Number: 585
+   Text: 395 TO 585 ✅
+
+18. Date: 2023-01-16, Time: 14:36, Number: 320
+   Text: 265 TO 320 ✅
+
+19. Date: 2023-01-18, Time: 09:48, Number: 200
+   Text: 200 ✅
+
+20. Date: 2023-01-18, Time: 09:48, Number: 205
+   Text: 205 ✅
+
+21. Date: 2023-01-18, Time: 09:48, Number: 210
+   Text: 210 ✅
+
+22. Date: 2023-01-18, Time: 09:48, Number: 215
+   Text: 215 ✅
+
+23. Date: 2023-01-18, Time: 09:48, Number: 220
+   Text: 220 ✅
+
+24. Date: 2023-01-18, Time: 10:22, Number: 225
+   Text: 225 ✅
+
+25. Date: 2023-01-18, Time: 10:22, Number: 230
+   Text: 230 ✅
+
+26. Date: 2023-01-18, Time: 10:23, Number: 235
+   Text: 235 ✅
+
+27. Date: 2023-01-18, Time: 11:40, Number: 240
+   Text: 240 ✅
+
+28. Date: 2023-01-18, Time: 11:40, Number: 250
+   Text: 250 ✅
+
+29. Date: 2023-01-18, Time: 11:41, Number: 260
+   Text: 260 ✅
+
+30. Date: 2023-01-18, Time: 11:41, Number: 270
+   Text: 270 ✅
+
+31. Date: 2023-01-18, Time: 11:43, Number: 280
+   Text: 280 ✅
+
+32. Date: 2023-01-23, Time: 11:16, Number: 410
+   Text: 410 ✅
+
+33. Date: 2023-01-23, Time: 11:16, Number: 415
+   Text: 415 ✅
+
+34. Date: 2023-01-23, Time: 11:16, Number: 420
+   Text: 420 ✅
+
+35. Date: 2023-01-23, Time: 11:16, Number: 425
+   Text: 425 ✅
+
+36. Date: 2023-01-23, Time: 12:03, Number: 435
+   Text: 405 TO 435 ✅
+
+37. Date: 2023-01-23, Time: 12:11, Number: 440
+   Text: 440 ✅
+
+38. Date: 2023-01-23, Time: 12:11, Number: 445
+   Text: 445 ✅
+
+39. Date: 2023-01-23, Time: 13:04, Number: 480
+   Text: 405 TO 480 ✅
+
+40. Date: 2023-01-24, Time: 11:17, Number: 255
+   Text: 235 TO 255 ✅
+
+41. Date: 2023-01-24, Time: 11:21, Number: 260
+   Text: 260 ✅
+
+42. Date: 2023-01-24, Time: 11:21, Number: 270
+   Text: 270 ✅
+
+43. Date: 2023-01-24, Time: 11:22, Number: 280
+   Text: 280 ✅
+
+44. Date: 2023-01-24, Time: 11:22, Number: 290
+   Text: 290 ✅
+
+45. Date: 2023-01-24, Time: 11:22, Number: 300
+   Text: 300 ✅
+
+46. Date: 2023-01-24, Time: 11:25, Number: 310
+   Text: 235 TO 310 ✅
+
+47. Date: 2024-03-21, Time: 11:38, Number: 400
+   Text: 400 ✅
+
+48. Date: 2024-03-21, Time: 11:38, Number: 410
+   Text: 410 ✅
+
+49. Date: 2024-03-21, Time: 11:38, Number: 420
+   Text: 420 ✅
+
+50. Date: 2024-03-21, Time: 11:38, Number: 430
+   Text: 430 ✅
+

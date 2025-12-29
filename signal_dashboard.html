@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Signal Analysis Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card .label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .detail {
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+
+        .chart-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .chart-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar-label {
+            min-width: 120px;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 40px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00f5a0 0%, #00d9f5 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            font-weight: bold;
+            transition: width 1s ease-out;
+            box-shadow: 0 0 20px rgba(0, 245, 160, 0.5);
+        }
+
+        .bar-value {
+            min-width: 100px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .highlight h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .top-times {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .top-time-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .top-time-card .rank {
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .top-time-card .time {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .top-time-card .percentage {
+            font-size: 1.2em;
+        }
+
+        .time-slot-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .time-slot-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .time-slot-item .slot-name {
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        .time-slot-item .slot-value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bar-label {
+                min-width: 80px;
+                font-size: 0.9em;
+            }
+
+            .top-times {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Trading Signal Analysis Dashboard</h1>
+            <div class="subtitle">Mystic Academy 🚀</div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Total Signals</div>
+                <div class="value">3,484</div>
+                <div class="detail">Signals with ✅ and numbers</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="label">Analysis Period</div>
+                <div class="value">3 Years</div>
+                <div class="detail">Dec 2022 - Dec 2025</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="label">Peak Hour</div>
+                <div class="value">9-10 AM</div>
+                <div class="detail">33.4% of all signals</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="label">Best Time Window</div>
+                <div class="value">9-12 PM</div>
+                <div class="detail">79.5% of all signals</div>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h2>🎯 Highest Probability Time Slots</h2>
+            <div class="top-times">
+                <div class="top-time-card">
+                    <div class="rank">🥇 #1 BEST</div>
+                    <div class="time">09:00-10:00</div>
+                    <div class="percentage">33.4%</div>
+                    <div class="detail">1,165 signals</div>
+                </div>
+                <div class="top-time-card">
+                    <div class="rank">🥈 #2</div>
+                    <div class="time">10:00-11:00</div>
+                    <div class="percentage">29.2%</div>
+                    <div class="detail">1,017 signals</div>
+                </div>
+                <div class="top-time-card">
+                    <div class="rank">🥉 #3</div>
+                    <div class="time">11:00-12:00</div>
+                    <div class="percentage">16.9%</div>
+                    <div class="detail">588 signals</div>
+                </div>
+                <div class="top-time-card">
+                    <div class="rank">#4</div>
+                    <div class="time">12:00-13:00</div>
+                    <div class="percentage">8.6%</div>
+                    <div class="detail">301 signals</div>
+                </div>
+                <div class="top-time-card">
+                    <div class="rank">#5</div>
+                    <div class="time">13:00-14:00</div>
+                    <div class="percentage">5.7%</div>
+                    <div class="detail">197 signals</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h2>⏰ Signals by Hour of Day</h2>
+            <div class="bar-chart">
+                <div class="bar-item">
+                    <div class="bar-label">09:00-10:00</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 100%;">1,165 signals</div>
+                    </div>
+                    <div class="bar-value">33.4%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">10:00-11:00</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 87.3%;">1,017 signals</div>
+                    </div>
+                    <div class="bar-value">29.2%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">11:00-12:00</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 50.5%;">588 signals</div>
+                    </div>
+                    <div class="bar-value">16.9%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">12:00-13:00</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 25.8%;">301 signals</div>
+                    </div>
+                    <div class="bar-value">8.6%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">13:00-14:00</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 16.9%;">197 signals</div>
+                    </div>
+                    <div class="bar-value">5.7%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">14:00-15:00</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 13.5%;">157 signals</div>
+                    </div>
+                    <div class="bar-value">4.5%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">15:00-16:00</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 3.9%;">45 signals</div>
+                    </div>
+                    <div class="bar-value">1.3%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h2>📅 Signals by Day of Week</h2>
+            <div class="bar-chart">
+                <div class="bar-item">
+                    <div class="bar-label">Tuesday</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 100%;">810 signals</div>
+                    </div>
+                    <div class="bar-value">23.2%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">Wednesday</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 84%;">680 signals</div>
+                    </div>
+                    <div class="bar-value">19.5%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">Monday</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 83.6%;">677 signals</div>
+                    </div>
+                    <div class="bar-value">19.4%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">Friday</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 83.5%;">676 signals</div>
+                    </div>
+                    <div class="bar-value">19.4%</div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-label">Thursday</div>
+                    <div class="bar-wrapper">
+                        <div class="bar-fill" style="width: 79.1%;">641 signals</div>
+                    </div>
+                    <div class="bar-value">18.4%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h2>🕐 Signals by Time Slot</h2>
+            <div class="time-slot-grid">
+                <div class="time-slot-item"
+                    style="background: linear-gradient(90deg, rgba(0, 245, 160, 0.3), rgba(0, 217, 245, 0.3));">
+                    <div>
+                        <span class="emoji">🌅</span>
+                        <span class="slot-name">Late Morning (10-12 PM)</span>
+                    </div>
+                    <div class="slot-value">46.1% (1,605)</div>
+                </div>
+                <div class="time-slot-item"
+                    style="background: linear-gradient(90deg, rgba(0, 245, 160, 0.25), rgba(0, 217, 245, 0.25));">
+                    <div>
+                        <span class="emoji">🌄</span>
+                        <span class="slot-name">Early Morning (6-10 AM)</span>
+                    </div>
+                    <div class="slot-value">33.4% (1,165)</div>
+                </div>
+                <div class="time-slot-item"
+                    style="background: linear-gradient(90deg, rgba(0, 245, 160, 0.15), rgba(0, 217, 245, 0.15));">
+                    <div>
+                        <span class="emoji">☀️</span>
+                        <span class="slot-name">Early Afternoon (12-3 PM)</span>
+                    </div>
+                    <div class="slot-value">18.8% (655)</div>
+                </div>
+                <div class="time-slot-item"
+                    style="background: linear-gradient(90deg, rgba(0, 245, 160, 0.05), rgba(0, 217, 245, 0.05));">
+                    <div>
+                        <span class="emoji">🌤️</span>
+                        <span class="slot-name">Late Afternoon (3-6 PM)</span>
+                    </div>
+                    <div class="slot-value">1.4% (50)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h2>💡 Key Insights</h2>
+            <ul style="font-size: 1.1em; line-height: 1.8; list-style-position: inside;">
+                <li>✅ <strong>Best Trading Window:</strong> 9:00 AM - 12:00 PM accounts for 79.5% of all signals</li>
+                <li>✅ <strong>Peak Hour:</strong> 9:00-10:00 AM has the highest signal density (33.4%)</li>
+                <li>✅ <strong>Secondary Peak:</strong> 10:00-11:00 AM is also very active (29.2%)</li>
+                <li>✅ <strong>Day Distribution:</strong> Relatively even across weekdays, with Tuesday slightly higher
+                    (23.2%)</li>
+                <li>✅ <strong>Afternoon Decline:</strong> Signal frequency drops significantly after 12:00 PM</li>
+                <li>✅ <strong>Evening/Night Activity:</strong> Minimal signals after 3:00 PM (less than 2%)</li>
+            </ul>
+        </div>
+
+        <div class="chart-section">
+            <h2>📋 Summary</h2>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                Based on the analysis of <strong>3,484 confirmed trading signals</strong> from the Mystic Academy
+                Telegram channel
+                spanning from <strong>December 2022 to December 2025</strong>, the data clearly shows that the optimal
+                time
+                for receiving signals is during the <strong>morning session, specifically between 9:00 AM and 12:00
+                    PM</strong>.
+                This 3-hour window contains nearly <strong>80% of all signals</strong>, with the first hour (9-10 AM)
+                being
+                the most critical. Traders should focus their attention during these hours for the highest probability
+                of
+                catching signals.
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>📊 Analysis generated on December 9, 2025</p>
+            <p>Data source: Telegram Chat Export (Mystic Academy 🚀)</p>
+        </div>
+    </div>
+
+    <script>
+        // Animate bars on page load
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.bar-fill');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+</body>
+
+</html>
